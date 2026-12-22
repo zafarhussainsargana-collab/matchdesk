@@ -3,47 +3,33 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MatchDesk - Live</title>
+<title>MatchDesk Live</title>
 <style>
-body{font-family:Arial;background:#0f172a;color:white;text-align:center;padding:20px}
-.card{background:#1e293b;padding:20px;border-radius:15px;max-width:400px;margin:15px auto}
-input{width:90%;padding:12px;margin:8px;border-radius:8px;border:none}
-button{width:95%;padding:12px;background:#22c55e;color:white;border:none;border-radius:8px;font-weight:bold;font-size:16px;margin:5px}
+body{font-family:Arial;background:#0f172a;color:white;text-align:center;padding:15px}
+.card{background:#1e293b;padding:20px;border-radius:15px;max-width:450px;margin:auto}
+input{width:90%;padding:12px;margin:8px;border-radius:8px;border:none;font-size:15px}
+button{width:95%;padding:13px;background:#22c55e;color:white;border:none;border-radius:8px;font-size:16px;font-weight:bold;margin-top:5px}
 button.red{background:#ef4444}
-h1{color:#22c55e}
+h1{color:#22c55e;margin:5px}
+.box{background:#0f172a;padding:15px;border-radius:10px;margin-top:12px;text-align:left;font-size:16px}
 </style>
 </head>
 <body>
-<h1>🏏 MatchDesk LIVE</h1>
-<p>Firebase Connected ✅</p>
-
 <div class="card">
-<h2>Login / Signup</h2>
-<input id="email" type="email" placeholder="Email Likho">
-<input id="pass" type="password" placeholder="Password Likho">
-<button onclick="signup()">Signup Karo</button>
-<button onclick="login()">Login Karo</button>
-<button class="red" onclick="logout()">Logout</button>
-<p id="status">Login Nahi Hua</p>
-</div>
-
-<div class="card">
-<h2>Match Add Karo</h2>
-<input id="team1" placeholder="Team 1 - Misal: Gojra">
-<input id="team2" placeholder="Team 2 - Misal: Lahore">
-<button onclick="addMatch()">Match Save Karo</button>
-<p id="msg"></p>
-</div>
-
-<div class="card">
-<h2>Live Matches</h2>
-<div id="list">Koi Match Nahi</div>
+<h1>🏏 MatchDesk</h1>
+<p>Live Cricket Score</p>
+<input id="team1" placeholder="Team 1 Ka Naam">
+<input id="team2" placeholder="Team 2 Ka Naam">
+<input id="score" placeholder="Score Likho - 120/4">
+<button onclick="saveScore()">Score Save Karo</button>
+<button class="red" onclick="clearScore()">Clear Karo</button>
+<div class="box" id="show">Abhi Koi Score Nahi Hai...</div>
+<p style="font-size:12px;color:#94a3b8">Firebase Live Connected</p>
 </div>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import { getFirestore, collection, addDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyAWa3TbiViStxf1UoqxLdrvbvnRteQ_SFM",
@@ -55,42 +41,23 @@ const firebaseConfig = {
 };
 
 const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
 const db = getFirestore(app);
 
-window.signup = async () => {
-  try{
-    await createUserWithEmailAndPassword(auth, document.getElementById('email').value, document.getElementById('pass').value);
-    alert("Signup Ho Gaya!");
-  }catch(e){ alert(e.message); }
+window.saveScore = async function(){
+  let t1 = document.getElementById("team1").value;
+  let t2 = document.getElementById("team2").value;
+  let s = document.getElementById("score").value;
+  await setDoc(doc(db,"live","match"),{team1:t1,team2:t2,score:s});
+  alert("Save Ho Gaya Ustad!");
 }
-window.login = async () => {
-  try{
-    await signInWithEmailAndPassword(auth, document.getElementById('email').value, document.getElementById('pass').value);
-    alert("Login Ho Gaya!");
-  }catch(e){ alert(e.message); }
+window.clearScore = async function(){
+  await setDoc(doc(db,"live","match"),{team1:"",team2:"",score:""});
 }
-window.logout = async () => { await signOut(auth); alert("Logout Ho Gaya!"); }
-
-onAuthStateChanged(auth, (user)=>{
-  document.getElementById('status').innerText = user ? "Login Hai: " + user.email : "Login Nahi Hua";
-});
-
-window.addMatch = async () => {
-  let t1 = document.getElementById('team1').value;
-  let t2 = document.getElementById('team2').value;
-  if(!t1 || !t2){ alert("Dono Team Likho!"); return; }
-  await addDoc(collection(db, "matches"), { team1: t1, team2: t2, time: new Date().toLocaleString() });
-  document.getElementById('msg').innerText = "Match Save Ho Gaya ✅";
-}
-
-onSnapshot(collection(db, "matches"), (snap)=>{
-  let html = "";
-  snap.forEach(d=>{
-    let m = d.data();
-    html += `<p>🏏 ${m.team1} VS ${m.team2} <br><small>${m.time}</small></p><hr>`;
-  });
-  document.getElementById('list').innerHTML = html || "Koi Match Nahi";
+onSnapshot(doc(db,"live","match"),(d)=>{
+  if(d.exists()){
+    let data = d.data();
+    document.getElementById("show").innerHTML = "<b>"+data.team1+" VS "+data.team2+"</b><br>Score: "+data.score;
+  }
 });
 </script>
 </body>
