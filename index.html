@@ -1,151 +1,97 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MatchDesk - Make Every Payment Add Up</title>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MatchDesk - Live</title>
 <style>
-*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#f6f8fa;color:#1a2333}
-.top{background:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;position:sticky;top:0}
-.top b{font-size:22px}.top b span{color:#00a67e}
-.top button{padding:8px 14px;border-radius:20px;border:0;font-weight:bold;cursor:pointer}
-.wrap{padding:16px;max-width:720px;margin:auto}
-.card{background:#fff;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 8px rgba(0,0,0,.05)}
-.btn{width:100%;padding:15px;border:0;border-radius:12px;background:#1a2333;color:#fff;font-weight:bold;font-size:15px;cursor:pointer;margin-top:8px}
-.green{background:#00a67e}.demo{width:100%;padding:15px;border:2px solid #00a67e;border-radius:12px;background:#e8f8f3;color:#006a50;font-weight:bold;cursor:pointer}
-.drop{border:2px dashed #00a67e;border-radius:12px;padding:18px;text-align:center;background:#f0fdf9;cursor:pointer}
-input,select{padding:11px;border-radius:8px;border:1px solid #ddd;width:100%;margin-top:8px}
-table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px;border-bottom:1px solid #eee;text-align:left}
-.ok{color:green;font-weight:bold}.no{color:#e11d48;font-weight:bold}.ex{color:#f59e0b;font-weight:bold}
-.small{color:#888;font-size:13px}.hidden{display:none}
-.flex{display:flex;gap:8px}.flex>div{flex:1}
-</style></head><body>
-<div class="top"><b>Match<span>Desk</span></b><div><span id="userLabel" class="small"></span> <button onclick="logout()" id="logoutBtn" class="hidden">Logout</button></div></div>
-<div class="wrap">
+body{font-family:Arial;background:#0f172a;color:white;text-align:center;padding:20px}
+.card{background:#1e293b;padding:20px;border-radius:15px;max-width:400px;margin:15px auto}
+input{width:90%;padding:12px;margin:8px;border-radius:8px;border:none}
+button{width:95%;padding:12px;background:#22c55e;color:white;border:none;border-radius:8px;font-weight:bold;font-size:16px;margin:5px}
+button.red{background:#ef4444}
+h1{color:#22c55e}
+</style>
+</head>
+<body>
+<h1>🏏 MatchDesk LIVE</h1>
+<p>Firebase Connected ✅</p>
 
-<!-- AUTH -->
-<div id="authBox" class="card">
-<h2 id="authTitle">Create your account</h2>
-<p class="small">Start your 7-day free trial. No card required.</p>
-<input id="authName" placeholder="Full Name - e.g. John Smith">
-<input id="authEmail" placeholder="Work Email - e.g. john@company.com">
-<input id="authPass" type="password" placeholder="Password - min 4 characters">
-<button class="btn green" onclick="doAuth()">Create Account & Start Free Trial →</button>
-<p class="small" style="text-align:center"><a href="#" onclick="toggleAuth();return false;" id="authSwitch">Already have an account? Login</a></p>
-<p id="authMsg" class="small" style="color:red"></p>
+<div class="card">
+<h2>Login / Signup</h2>
+<input id="email" type="email" placeholder="Email Likho">
+<input id="pass" type="password" placeholder="Password Likho">
+<button onclick="signup()">Signup Karo</button>
+<button onclick="login()">Login Karo</button>
+<button class="red" onclick="logout()">Logout</button>
+<p id="status">Login Nahi Hua</p>
 </div>
 
-<!-- APP -->
-<div id="appBox" class="hidden">
-<div class="card"><b id="welcomeTxt">Welcome</b><br><span class="small" id="trialTxt"></span><br><br>
-<button onclick="clearHistory()" style="padding:8px 12px;border-radius:8px;border:1px solid #ddd;background:#fff;cursor:pointer">Clear History</button>
+<div class="card">
+<h2>Match Add Karo</h2>
+<input id="team1" placeholder="Team 1 - Misal: Gojra">
+<input id="team2" placeholder="Team 2 - Misal: Lahore">
+<button onclick="addMatch()">Match Save Karo</button>
+<p id="msg"></p>
 </div>
 
-<h1 style="font-size:34px">Make every payment <span style="color:#00a67e">add up.</span></h1>
-<p class="small">Compare invoices with payments. Find matched, missing and duplicate payments.</p>
-<button class="demo" onclick="loadDemo()">▶ TRY LIVE DEMO - No File Needed</button>
-
-<div class="card"><b>1. Invoice File</b><br><span class="small">What you expected to receive</span>
-<div class="drop" onclick="document.getElementById('f1').click()">Choose Invoice CSV<br><span class="small">CSV - Max 5 MB</span></div>
-<input type="file" id="f1" hidden accept=".csv"><p id="n1" class="small">No file selected</p></div>
-
-<div class="card"><b>2. Payment File</b><br><span class="small">What you actually received</span>
-<div class="drop" onclick="document.getElementById('f2').click()">Choose Payment CSV<br><span class="small">CSV - Max 5 MB</span></div>
-<input type="file" id="f2" hidden accept=".csv"><p id="n2" class="small">No file selected</p></div>
-
-<div class="card"><b>Settings</b><div class="flex"><div><label class="small">Currency</label><select id="cur"><option value="$">USD ($)</option><option value="£">GBP (£)</option><option value="€">EUR (€)</option></select></div><div><label class="small">Match By</label><select id="mode"><option>Amount + Name</option><option>Amount Only</option></select></div></div></div>
-
-<button class="btn" onclick="doMatch()">Match My Files →</button>
-<div id="res"></div>
-
-<div class="card"><b>Your Past Reconciliations</b><p class="small">Saved on this device. It stays even after you close the app.</p><div id="history"></div></div>
-
-<div class="card"><b>Your Plan</b><p id="planBox"></p><button class="btn green" onclick="upgrade()">Upgrade to Pro - $19/month</button><p class="small">When you connect Stripe, this button will open real checkout. Right now it activates Pro on this device for testing.</p></div>
-
-<div class="card"><b>How it works</b><p class="small">01 Upload - Export CSV from QuickBooks, Xero or Excel.<br>02 Match - MatchDesk compares amounts and names.<br>03 Act - Follow up on missing payments. Export report.</p></div>
-</div>
-<p style="text-align:center" class="small">© 2026 MatchDesk - USA • UK • Canada</p>
+<div class="card">
+<h2>Live Matches</h2>
+<div id="list">Koi Match Nahi</div>
 </div>
 
-<script>
-let inv=[],pay=[],isLogin=false,currentUser=null;
-function getUsers(){try{return JSON.parse(localStorage.getItem('md_users')||'[]')}catch(e){return[]}}
-function saveUsers(u){localStorage.setItem('md_users',JSON.stringify(u))}
-function toggleAuth(){isLogin=!isLogin;document.getElementById('authTitle').innerText=isLogin?'Welcome back':'Create your account';document.getElementById('authSwitch').innerText=isLogin?'New here? Create account':'Already have an account? Login';document.getElementById('authName').style.display=isLogin?'none':'block';}
-function doAuth(){
-let name=document.getElementById('authName').value.trim();
-let email=document.getElementById('authEmail').value.trim().toLowerCase();
-let pass=document.getElementById('authPass').value;
-let msg=document.getElementById('authMsg');
-if(!email.includes('@')||pass.length<4){msg.innerText='Please enter a valid email and password (min 4 characters).';return;}
-let users=getUsers();
-if(isLogin){
-let u=users.find(x=>x.email===email&&x.pass===pass);
-if(!u){msg.innerText='Account not found or wrong password.';return;}
-currentUser=u; msg.innerText='';
-}else{
-if(users.find(x=>x.email===email)){msg.innerText='Account already exists. Please login.';return;}
-if(!name){msg.innerText='Please enter your name.';return;}
-let u={name,email,pass,created:Date.now(),plan:'Trial',trialEnd:Date.now()+7*24*60*60*1000};
-users.push(u);saveUsers(users);currentUser=u;
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { getFirestore, collection, addDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAWa3TbiViStxf1UoqxLdrvbvnRteQ_SFM",
+  authDomain: "matchdesk-53013.firebaseapp.com",
+  projectId: "matchdesk-53013",
+  storageBucket: "matchdesk-53013.firebasestorage.app",
+  messagingSenderId: "916785075212",
+  appId: "1:916785075212:web:bae81a03ae90062a0b4a29"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+window.signup = async () => {
+  try{
+    await createUserWithEmailAndPassword(auth, document.getElementById('email').value, document.getElementById('pass').value);
+    alert("Signup Ho Gaya!");
+  }catch(e){ alert(e.message); }
 }
-localStorage.setItem('md_session',currentUser.email);
-showApp();
+window.login = async () => {
+  try{
+    await signInWithEmailAndPassword(auth, document.getElementById('email').value, document.getElementById('pass').value);
+    alert("Login Ho Gaya!");
+  }catch(e){ alert(e.message); }
 }
-function showApp(){
-document.getElementById('authBox').classList.add('hidden');
-document.getElementById('appBox').classList.remove('hidden');
-document.getElementById('logoutBtn').classList.remove('hidden');
-document.getElementById('userLabel').innerText=currentUser.name+' • '+currentUser.plan;
-document.getElementById('welcomeTxt').innerText='Welcome, '+currentUser.name;
-let days=Math.ceil((currentUser.trialEnd-Date.now())/(24*60*60*1000));
-document.getElementById('trialTxt').innerText=currentUser.plan==='Pro'?'Your Pro plan is active. Unlimited reconciliations.':'Your 7-day free trial: '+(days>0?days+' days left':'Trial ended - Upgrade to Pro to continue.');
-document.getElementById('planBox').innerHTML='Name: '+currentUser.name+'<br>Email: '+currentUser.email+'<br>Plan: <b>'+currentUser.plan+'</b><br>Trial ends: '+new Date(currentUser.trialEnd).toDateString();
-renderHistory();
+window.logout = async () => { await signOut(auth); alert("Logout Ho Gaya!"); }
+
+onAuthStateChanged(auth, (user)=>{
+  document.getElementById('status').innerText = user ? "Login Hai: " + user.email : "Login Nahi Hua";
+});
+
+window.addMatch = async () => {
+  let t1 = document.getElementById('team1').value;
+  let t2 = document.getElementById('team2').value;
+  if(!t1 || !t2){ alert("Dono Team Likho!"); return; }
+  await addDoc(collection(db, "matches"), { team1: t1, team2: t2, time: new Date().toLocaleString() });
+  document.getElementById('msg').innerText = "Match Save Ho Gaya ✅";
 }
-function logout(){localStorage.removeItem('md_session');location.reload();}
-function parseCSV(t){let l=t.trim().split('\n');let h=l[0].split(',').map(x=>x.trim().toLowerCase());let a=h.findIndex(x=>x.includes('amount'));let n=h.findIndex(x=>x.includes('customer')||x.includes('name'));return l.slice(1).map(r=>{let c=r.split(',');return{name:(c[n]||'').trim(),amount:parseFloat((c[a]||'0').replace(/[^0-9.-]/g,''))}}).filter(r=>!isNaN(r.amount));}
-document.getElementById('f1').onchange=e=>{let f=e.target.files[0];document.getElementById('n1').innerText=f.name;f.text().then(t=>inv=parseCSV(t));};
-document.getElementById('f2').onchange=e=>{let f=e.target.files[0];document.getElementById('n2').innerText=f.name;f.text().then(t=>pay=parseCSV(t));};
-function loadDemo(){
-inv=[{name:'John Smith',amount:1200},{name:'Emma Wilson',amount:850},{name:'Sara Lee',amount:500},{name:'Mike Brown',amount:2000},{name:'David Jones',amount:750}];
-pay=[{name:'John Smith',amount:1200},{name:'Emma Wilson',amount:850},{name:'Mike Brown',amount:2000},{name:'Mike Brown',amount:2000}];
-document.getElementById('n1').innerText='Demo Invoice - 5 Records Loaded';
-document.getElementById('n2').innerText='Demo Payment - 4 Records Loaded';
-doMatch();
-}
-let lastResult=null;
-function doMatch(){
-if(!inv.length||!pay.length){alert('Please load demo or upload both files first.');return;}
-let cur=document.getElementById('cur').value;let mode=document.getElementById('mode').value;
-let used=new Array(pay.length).fill(false);let m=0,mi=0,du=0;let rows=[];
-inv.forEach(v=>{let i=pay.findIndex((p,j)=>!used[j]&&p.amount===v.amount&&(mode==='Amount Only'||p.name.toLowerCase()===v.name.toLowerCase()));if(i!==-1){used[i]=true;m++;rows.push({name:v.name,amount:v.amount,status:'MATCHED'});}else{mi++;rows.push({name:v.name,amount:v.amount,status:'MISSING'});}});
-pay.forEach((p,i)=>{if(!used[i]){du++;rows.push({name:p.name,amount:p.amount,status:'EXTRA / DUPLICATE'});}});
-lastResult={date:new Date().toLocaleString(),rows,matched:m,missing:mi,duplicate:du,totalInv:inv.length};
-let h='<div class="card"><h3>Reconciliation Result</h3><table><tr><th>Customer</th><th>Invoice</th><th>Status</th></tr>';
-rows.forEach(r=>{let cls=r.status==='MATCHED'?'ok':r.status==='MISSING'?'no':'ex';h+=`<tr><td>${r.name}</td><td>${cur}${r.amount}</td><td class="${cls}">${r.status==='MATCHED'?'✓ ':r.status==='MISSING'?'✗ ':'! '}${r.status}</td></tr>`;});
-h+=`</table><p><b>Matched:</b> ${m} | <b>Missing:</b> ${mi} | <b>Duplicate:</b> ${du}</p>`;
-h+=`<button class="btn" onclick="exportCSV()">Download CSV Report ↓</button><button class="btn" style="background:#fff;color:#1a2333;border:1px solid #ddd" onclick="window.print()">Print / PDF</button></div>`;
-document.getElementById('res').innerHTML=h;
-// save history
-let hist=JSON.parse(localStorage.getItem('md_hist_'+currentUser.email)||'[]');
-hist.unshift(lastResult);localStorage.setItem('md_hist_'+currentUser.email,JSON.stringify(hist.slice(0,20)));
-renderHistory();
-document.getElementById('res').scrollIntoView({behavior:'smooth'});
-}
-function exportCSV(){
-if(!lastResult){alert('Run a match first.');return;}
-let csv='Customer,Amount,Status\n'+lastResult.rows.map(r=>r.name+','+r.amount+','+r.status).join('\n');
-let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='MatchDesk_Report_'+Date.now()+'.csv';a.click();
-}
-function renderHistory(){
-let hist=JSON.parse(localStorage.getItem('md_hist_'+(currentUser?currentUser.email:''))||'[]');
-if(!hist.length){document.getElementById('history').innerHTML='<p class="small">No reconciliations yet. Try demo.</p>';return;}
-document.getElementById('history').innerHTML=hist.map((x,i)=>`<p class="small"><b>${x.date}</b> - Matched: ${x.matched}, Missing: ${x.missing}, Duplicate: ${x.duplicate} - ${x.totalInv} invoices</p>`).join('');
-}
-function clearHistory(){if(confirm('Clear all saved history?')){localStorage.removeItem('md_hist_'+currentUser.email);renderHistory();}}
-function upgrade(){
-let users=getUsers();let idx=users.findIndex(x=>x.email===currentUser.email);
-users[idx].plan='Pro';saveUsers(users);currentUser=users[idx];showApp();alert('Pro activated on this device. Connect Stripe later for real card payments.');
-}
-// auto login
-let sess=localStorage.getItem('md_session');
-if(sess){let u=getUsers().find(x=>x.email===sess);if(u){currentUser=u;showApp();}}
-</script></body></html>
+
+onSnapshot(collection(db, "matches"), (snap)=>{
+  let html = "";
+  snap.forEach(d=>{
+    let m = d.data();
+    html += `<p>🏏 ${m.team1} VS ${m.team2} <br><small>${m.time}</small></p><hr>`;
+  });
+  document.getElementById('list').innerHTML = html || "Koi Match Nahi";
+});
+</script>
+</body>
+</html>
