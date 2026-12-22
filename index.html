@@ -14,11 +14,11 @@ table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}th,td{b
 .small{font-size:12px;color:#64748b;text-align:center}
 @media(max-width:600px){.grid{grid-template-columns:1fr}}
 </style></head><body><div class="wrap">
-<div class="top"><span class="badge">● LIVE TOOL</span><h1>MatchDesk</h1><p>Shopify payouts, finally matched. Compare Orders vs Payouts. Find matched, missing & duplicate in 1 minute. No signup. Files stay in your browser - 100% Private.</p><p>✅ Works for Shopify, Amazon, Etsy, WooCommerce ✅</p></div>
-<div class="card"><h3>Step 1: Upload Files (CSV)</h3><label><b>1. Orders File</b> - Shopify > Orders > Export</label><input type="file" id="orders" accept=".csv"><label><b>2. Payouts File</b> - Shopify > Finances > Payouts > Export</label><input type="file" id="payouts" accept=".csv"><button onclick="run()">🔍 Check Now - FREE Preview</button><p class="small">Free preview shows totals. Full detail after purchase.</p></div>
+<div class="top"><span class="badge">● LIVE TOOL</span><h1>MatchDesk</h1><p>Shopify payouts, finally matched. Compare Orders vs Payouts. Find matched, missing & duplicate payouts in 1 minute. No signup. Files stay in your browser - 100% Private.</p><p>Works for Shopify, Amazon, Etsy, WooCommerce</p></div>
+<div class="card"><h3>Step 1: Upload Files (CSV)</h3><label><b>1. Orders File</b> - Shopify - Orders - Export</label><input type="file" id="orders" accept=".csv"><label><b>2. Payouts File</b> - Shopify - Finances - Payouts - Export</label><input type="file" id="payouts" accept=".csv"><button onclick="run()">Check Now - FREE Preview</button><p class="small">Free preview shows totals. Full detail after purchase.</p></div>
 <div id="out"></div>
-<a class="buy" href="https://zafarsargana.gumroad.com/l/matchdesk" target="_blank">Buy Full Access - $29 One Time →</a><p class="small">One-time payment. Use forever. No monthly fee. Instant access.</p>
-<div class="card"><b>Kaise kaam karta hai?</b><br>1. Shopify se 2 files download karo<br>2. Yahan upload karo<br>3. MatchDesk batayega kon sa order ka paisa aaya, kon sa missing hai, kon sa double aaya.<br><br><b>Kyun zaroori hai?</b><br>Shopify kabhi fee kaat leta hai, kabhi payout late karta hai. Har mahine $50-$200 ka farq nikal aata hai. MatchDesk wo pakar leta hai.</div>
+<a class="buy" href="https://zafarsargana.gumroad.com/l/matchdesk" target="_blank">Buy Full Access - $29 One Time</a><p class="small">One-time payment. Use forever. No monthly fee. Instant access.</p>
+<div class="card"><b>How does it work?</b><br>1. Download 2 files from Shopify<br>2. Upload them here<br>3. MatchDesk will show you which order was paid, which is missing, and which was paid twice.<br><br><b>Why do you need it?</b><br>Shopify sometimes deducts fees, sometimes delays payouts. Every month $50-$200 difference appears. MatchDesk catches it for you.<br><br><b>Is my data safe?</b><br>Yes. Your files never leave your browser. Nothing is uploaded to any server.</div>
 </div>
 <script>
 async function txt(f){return await f.text()}
@@ -27,16 +27,16 @@ function findAmt(row){for(let c of row){let n=parseFloat(String(c).replace(/[^0-
 function findId(row){return (row[0]||'').trim()||'Order'}
 async function run(){
 let of=document.getElementById('orders').files[0];let pf=document.getElementById('payouts').files[0];
-if(!of||!pf){alert('Dono files select karo Ustad!');return}
+if(!of||!pf){alert('Please select both files!');return}
 let oRows=parseCSV(await txt(of));let pRows=parseCSV(await txt(pf));
 let oTotal=0;oRows.forEach(r=>oTotal+=findAmt(r));let pTotal=0;pRows.forEach(r=>pTotal+=findAmt(r));
 let diff=oTotal-pTotal;
 let pIds=new Set(pRows.map(r=>findId(r)));let seen=new Set();let dup=0;let matched=0;let missingRows=[];
 oRows.forEach(r=>{let id=findId(r);if(pIds.has(id)) matched++;else missingRows.push(r);if(seen.has(id)) dup++;seen.add(id)});
 let html=`<div class="card"><div class="grid"><div class="stat g"><span>Orders Total</span><b>$${oTotal.toFixed(2)}</b><span>${oRows.length} Orders</span></div><div class="stat y"><span>Payouts Total</span><b>$${pTotal.toFixed(2)}</b><span>${pRows.length} Payouts</span></div><div class="stat r"><span>Missing / Difference</span><b>$${diff.toFixed(2)}</b><span>${missingRows.length} Missing</span></div></div>`;
-html+=`<h3>📊 Result</h3><table><tr><th>Status</th><th>Count</th><th>Amount</th></tr><tr><td>✅ Matched</td><td>${matched}</td><td>$${pTotal.toFixed(2)}</td></tr><tr><td>❌ Missing</td><td>${missingRows.length}</td><td>$${diff.toFixed(2)}</td></tr><tr><td>⚠️ Duplicate</td><td>${dup}</td><td>-</td></tr></table>`;
-if(missingRows.length>0){html+=`<h3>❌ Missing Orders (Top 10)</h3><table><tr><th>Order ID</th><th>Amount</th></tr>`+missingRows.slice(0,10).map(r=>`<tr><td>${findId(r)}</td><td>$${findAmt(r).toFixed(2)}</td></tr>`).join('')+`</table><p>Full list ke liye Buy karo - $29</p>`}else{html+=`<p style="color:green;font-weight:bold">✅ Sab kuch matched hai! Koi paisa missing nahi.</p>`}
-html+=`<button onclick="window.print()" style="background:#0f172a;margin-top:10px">⬇️ Download / Print Report</button></div>`;
+html+=`<h3>Result</h3><table><tr><th>Status</th><th>Count</th><th>Amount</th></tr><tr><td>Matched</td><td>${matched}</td><td>$${pTotal.toFixed(2)}</td></tr><tr><td>Missing</td><td>${missingRows.length}</td><td>$${diff.toFixed(2)}</td></tr><tr><td>Duplicate</td><td>${dup}</td><td>-</td></tr></table>`;
+if(missingRows.length>0){html+=`<h3>Missing Orders (Top 10)</h3><table><tr><th>Order ID</th><th>Amount</th></tr>`+missingRows.slice(0,10).map(r=>`<tr><td>${findId(r)}</td><td>$${findAmt(r).toFixed(2)}</td></tr>`).join('')+`</table><p>Buy Full Access for full list - $29</p>`}else{html+=`<p style="color:green;font-weight:bold">All matched! No money missing.</p>`}
+html+=`<button onclick="window.print()" style="background:#0f172a;margin-top:10px">Download / Print Report</button></div>`;
 document.getElementById('out').innerHTML=html;
 }
 </script></body></html>
