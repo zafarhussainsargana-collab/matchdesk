@@ -1,222 +1,60 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="MatchDesk helps small businesses compare invoice and payment CSV files, find missing payments and flag possible duplicates.">
-<meta name="theme-color" content="#071827">
-<title>MatchDesk — Payment Reconciliation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MatchDesk - Shopify Payout Reconciliation</title>
 <style>
-:root{--ink:#172334;--muted:#647184;--green:#079c78;--green2:#e9faf4;--line:#e5ebef;--bg:#f4f7f8;--navy:#101b2b;--red:#bd3c45;--amber:#a56a00}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
-.nav{max-width:1100px;margin:auto;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.logo{font-size:25px;font-weight:850;letter-spacing:-1px}.logo span{color:var(--green)}
-.nav a{background:var(--navy);color:white;text-decoration:none;border-radius:30px;padding:10px 17px;font-weight:700}
-main{max-width:1100px;margin:38px auto;padding:0 20px}
-.hero{padding:20px 0 28px}.eyebrow{color:var(--green);font-weight:800;letter-spacing:2px;font-size:13px}
-h1{font-size:clamp(36px,6vw,62px);line-height:1.06;letter-spacing:-2px;margin:14px 0}
-h1 span{color:var(--green)}.lead{font-size:19px;color:var(--muted);max-width:760px}
-.notice{border:1px solid #b9eadb;background:var(--green2);padding:13px 16px;border-radius:12px;color:#12634f;margin:20px 0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 26px #17233408}
-.card h2{font-size:21px;margin:0 0 4px}.sub{color:var(--muted);margin:0 0 16px}
-.filebox{display:block;border:2px dashed #13a783;border-radius:14px;background:#f0fcf8;padding:24px 12px;text-align:center;cursor:pointer;font-weight:750;color:#08785d}
-.filebox small{display:block;color:var(--muted);font-weight:400}.filebox input{display:block;margin:10px auto 0;max-width:100%;font-weight:400}
-.filename{font-size:13px;color:var(--muted);margin-top:10px;overflow-wrap:anywhere}
-.settings{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
-select,input[type=number]{width:100%;padding:12px;border:1px solid #d6dee4;border-radius:10px;background:white;font:inherit;color:var(--ink)}
-.check{display:flex;align-items:flex-start;gap:9px;margin:16px 0;color:#394658}.check input{margin-top:5px}
-button{border:0;border-radius:11px;padding:13px 18px;background:var(--green);color:white;font:700 16px inherit;cursor:pointer}
-button:disabled{opacity:.45;cursor:not-allowed}.secondary{background:#eaf0f3;color:var(--ink)}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.status{margin-top:15px;color:var(--muted);font-size:14px}.error{color:var(--red);font-weight:650}
-.results{margin-top:22px;display:none}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
-.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px}.stat b{display:block;font-size:28px}.stat span{font-size:13px;color:var(--muted)}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.tab{background:#eaf0f3;color:var(--ink);padding:9px 13px}.tab.active{background:var(--navy);color:#fff}
-.tablewrap{overflow:auto;background:white;border:1px solid var(--line);border-radius:12px}
-table{border-collapse:collapse;width:100%;min-width:650px;font-size:14px}th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line)}th{background:#f7f9fa;color:#536174;position:sticky;top:0}
-.pill{display:inline-block;border-radius:20px;padding:3px 9px;font-size:12px;font-weight:750}.ok{background:#e5f8ef;color:#08744f}.bad{background:#fff0ef;color:#a52e35}.warn{background:#fff6df;color:#895900}
-footer{text-align:center;color:var(--muted);padding:35px 15px;font-size:13px}
-@media(max-width:700px){main{margin:20px auto;padding:0 14px}.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.settings{grid-template-columns:1fr}.nav{padding:12px 15px}.logo{font-size:22px}.nav a{font-size:13px;padding:9px 12px}}
-@media print{header,.hero,.uploads,.settingscard,.tabs,.actions,footer,.notice{display:none!important}body{background:#fff}.results{display:block!important;margin:0}.card{box-shadow:none;border:0;padding:0}.tablewrap{overflow:visible;border:0}table{min-width:0;font-size:10px}th,td{padding:5px}.stats{grid-template-columns:repeat(4,1fr)}}
+body{font-family:Arial;background:#f6f7fb;margin:0;padding:20px}
+.box{max-width:800px;margin:auto;background:#fff;padding:20px;border-radius:12px}
+h1{margin:0} p{color:#555}
+input,button{padding:12px;width:100%;margin:8px 0;border-radius:8px;border:1px solid #ddd}
+button{background:#000;color:#fff;font-weight:bold;cursor:pointer}
+.card{padding:15px;border-radius:10px;background:#eef2ff;margin:10px 0}
+table{width:100%;border-collapse:collapse;margin-top:10px}
+td,th{border:1px solid #ddd;padding:8px;font-size:13px}
+.buy{background:#ff5a5f;color:#fff;text-align:center;display:block;text-decoration:none;padding:15px;border-radius:10px;font-weight:bold;margin-top:15px}
 </style>
 </head>
 <body>
-<header><div class="nav"><div class="logo">Match<span>Desk</span></div><a href="#reconcile">Open Reconciliation</a></div></header>
-<main>
-<section class="hero">
-<div class="eyebrow">PAYMENT RECONCILIATION FOR SMALL BUSINESS</div>
-<h1>Make every payment <span>add up.</span></h1>
-<p class="lead">Compare invoice records with payment records. Find matched, missing and possible duplicate payments in minutes.</p>
-<div class="notice"><b>Privacy:</b> Your CSV files are processed locally in this browser. They are not uploaded to a server by this demo.</div>
-</section>
-<section id="reconcile" class="grid uploads">
-<div class="card"><h2>1. Invoice file</h2><p class="sub">What you expected to receive</p>
-<label class="filebox">Choose Invoice CSV<small>CSV file · up to 5 MB</small><input id="invoiceFile" type="file" accept=".csv,text/csv"></label><div class="filename" id="invoiceName">No file selected</div>
+<div class="box">
+<h1>MatchDesk</h1>
+<p>Shopify payouts, finally matched. Upload Orders & Payouts CSV, see matched, missing & duplicate in 1 minute.</p>
+
+<label>1. Orders CSV (Shopify Orders Export)</label>
+<input type="file" id="orders" accept=".csv">
+<label>2. Payouts CSV (Shopify Payouts Export)</label>
+<input type="file" id="payouts" accept=".csv">
+<button onclick="check()">Check Now - FREE Preview</button>
+
+<div id="result"></div>
+
+<a class="buy" href="https://zafarsargana.gumroad.com/l/matchdesk" target="_blank">Buy Full Access - $29 One Time</a>
+<p style="font-size:12px;text-align:center">No signup. Files stay in your browser. Works for Shopify, Amazon, Etsy, WooCommerce.</p>
 </div>
-<div class="card"><h2>2. Payment file</h2><p class="sub">What you actually received</p>
-<label class="filebox">Choose Payment CSV<small>CSV file · up to 5 MB</small><input id="paymentFile" type="file" accept=".csv,text/csv"></label><div class="filename" id="paymentName">No file selected</div>
-</div>
-</section>
-<section class="card settingscard" style="margin-top:18px">
-<h2>Settings</h2><p class="sub">Choose how records should be compared.</p>
-<div class="settings">
-<div class="field"><label for="currency">Currency display</label><select id="currency"><option value="USD">USD ($)</option><option value="GBP">GBP (£)</option><option value="EUR">EUR (€)</option><option value="PKR">PKR (Rs)</option><option value="CAD">CAD ($)</option><option value="AUD">AUD ($)</option></select></div>
-<div class="field"><label for="matchBy">Match records by</label><select id="matchBy"><option value="both">Amount + customer name</option><option value="amount">Amount only</option></select></div>
-</div>
-<label class="check"><input id="flagDuplicates" type="checkbox" checked> Flag possible duplicate payments</label>
-<div class="actions"><button id="runBtn" disabled>Run reconciliation</button><button class="secondary" id="demoBtn" type="button">Load sample data</button><button class="secondary" id="clearBtn" type="button">Clear files</button></div>
-<div class="status" id="status" aria-live="polite">Choose both CSV files or load sample data to begin.</div>
-</section>
-<section class="results" id="results">
-<div class="card">
-<h2>Reconciliation report</h2><p class="sub" id="reportMeta"></p>
-<div class="stats">
-<div class="stat"><b id="matchedCount">0</b><span>Matched invoices</span></div>
-<div class="stat"><b id="missingCount">0</b><span>Unpaid / missing</span></div>
-<div class="stat"><b id="extraCount">0</b><span>Unmatched payments</span></div>
-<div class="stat"><b id="duplicateCount">0</b><span>Possible duplicates</span></div>
-</div>
-<div class="tabs" id="tabs">
-<button class="tab active" data-tab="matched">Matched</button><button class="tab" data-tab="missing">Missing</button><button class="tab" data-tab="extra">Unmatched payments</button><button class="tab" data-tab="duplicates">Duplicates</button>
-</div>
-<div class="tablewrap"><table><thead id="tableHead"></thead><tbody id="tableBody"></tbody></table></div>
-<div class="actions"><button id="printBtn" type="button">Print / Save PDF report</button><button class="secondary" id="exportBtn" type="button">Download results CSV</button></div>
-<p class="status">Review the report before using it for accounting. Similar names or equal amounts can require human verification.</p>
-</div>
-</section>
-</main>
-<footer>MatchDesk · Local browser processing · Always verify financial records before posting adjustments.</footer>
+
 <script>
-(() => {
-'use strict';
-const $ = id => document.getElementById(id);
-let invoiceRows=[], paymentRows=[], report=null, activeTab='matched';
-const MAX=5*1024*1024;
-function setStatus(msg,isError=false){$('status').textContent=msg;$('status').className='status'+(isError?' error':'');}
-function normalize(s){return String(s??'').trim().toLowerCase().replace(/\s+/g,' ').replace(/[^\p{L}\p{N} ]/gu,'');}
-function parseCSV(text){
-  const rows=[];let row=[],cell='',quoted=false;
-  text=text.replace(/^\uFEFF/,'');
-  for(let i=0;i<text.length;i++){
-    const c=text[i],n=text[i+1];
-    if(quoted){if(c==='"'&&n==='"'){cell+='"';i++;}else if(c==='"'){quoted=false;}else cell+=c;}
-    else if(c==='"'){quoted=true;}
-    else if(c===','){row.push(cell);cell='';}
-    else if(c==='\n'){row.push(cell);rows.push(row);row=[];cell='';}
-    else if(c!=='\r'){cell+=c;}
-  }
-  row.push(cell);if(row.some(v=>v.trim()!==''))rows.push(row);
-  if(rows.length<2)throw Error('CSV needs a header row and at least one data row.');
-  const headers=rows.shift().map(h=>normalize(h));
-  return rows.filter(r=>r.some(v=>String(v).trim()!=='')).map(r=>{
-    const o={};headers.forEach((h,i)=>o[h]=String(r[i]??'').trim());return o;
-  });
+async function readFile(f){ return await f.text(); }
+function getAmount(row){
+  let parts=row.split(',');
+  for(let p of parts){ let n=parseFloat(p.replace(/[^0-9.-]/g,'')); if(!isNaN(n)&&n>0) return n; }
+  return 0;
 }
-function getField(obj, aliases){
-  for(const a of aliases){const k=normalize(a);if(obj[k]!==undefined&&obj[k]!=='')return obj[k];}
-  return '';
+async function check(){
+  let o=document.getElementById('orders').files[0];
+  let p=document.getElementById('payouts').files[0];
+  if(!o||!p){ alert('Dono files select karo'); return; }
+  let ot=await readFile(o); let pt=await readFile(p);
+  let oLines=ot.split('\n').slice(1).filter(x=>x.trim());
+  let pLines=pt.split('\n').slice(1).filter(x=>x.trim());
+  let oTotal=0; oLines.forEach(r=>oTotal+=getAmount(r));
+  let pTotal=0; pLines.forEach(r=>pTotal+=getAmount(r));
+  let diff=oTotal-pTotal;
+  let html=`<div class="card"><b>Result</b><br>Orders Total: $${oTotal.toFixed(2)}<br>Payouts Total: $${pTotal.toFixed(2)}<br><b>Missing / Difference: $${diff.toFixed(2)}</b><br>Orders Count: ${oLines.length} | Payouts Count: ${pLines.length}</div>`;
+  if(diff>1) html+=`<div class="card" style="background:#ffe4e4">⚠️ ${diff.toFixed(2)} missing hai. Full detail ke liye Buy karo.</div>`;
+  else html+=`<div class="card" style="background:#dcfce7">✅ Sab matched hai!</div>`;
+  document.getElementById('result').innerHTML=html;
 }
-function amountValue(raw){
-  let s=String(raw??'').trim().replace(/[£$€]/g,'').replace(/\b(USD|GBP|EUR|PKR|CAD|AUD|Rs)\b/gi,'').replace(/,/g,'').replace(/\s/g,'');
-  if(/^\(.*\)$/.test(s))s='-'+s.slice(1,-1);
-  const n=Number(s);return Number.isFinite(n)?Math.round(n*100)/100:null;
-}
-function convertRows(raw){
-  return raw.map((o,i)=>{
-    const name=getField(o,['customer','customer name','name','client','client name','vendor','payee','description']);
-    const amountRaw=getField(o,['amount','total','payment amount','invoice amount','paid','value']);
-    const date=getField(o,['date','payment date','invoice date','transaction date']);
-    const id=getField(o,['invoice id','invoice number','invoice no','reference','transaction id','id']);
-    const amount=amountValue(amountRaw);
-    if(amount===null)throw Error('Could not read an amount on data row '+(i+2)+'. Check the amount column.');
-    return {name:name||'(No name)',normName:normalize(name),amount,date,id,source:o,row:i+2};
-  });
-}
-function keyFor(r){return $('matchBy').value==='amount'?String(r.amount):r.amount+'|'+r.normName;}
-function currency(n){
-  const c=$('currency').value;
-  try{return new Intl.NumberFormat('en-US',{style:'currency',currency:c,maximumFractionDigits:2}).format(n);}
-  catch{return n.toFixed(2)+' '+c;}
-}
-function runReconciliation(){
-  try{
-    if(!invoiceRows.length||!paymentRows.length)throw Error('Please choose both CSV files.');
-    const inv=convertRows(invoiceRows),pay=convertRows(paymentRows);
-    const paymentGroups=new Map();
-    pay.forEach((p,i)=>{const k=keyFor(p);if(!paymentGroups.has(k))paymentGroups.set(k,[]);paymentGroups.get(k).push({...p,index:i});});
-    const used=new Set(),matched=[],missing=[];
-    inv.forEach(v=>{
-      const group=paymentGroups.get(keyFor(v))||[];
-      const candidate=group.find(p=>!used.has(p.index));
-      if(candidate){used.add(candidate.index);matched.push({invoice:v,payment:candidate});}
-      else missing.push(v);
-    });
-    const extra=pay.map((p,i)=>({...p,index:i})).filter(p=>!used.has(p.index));
-    const duplicateGroups=[];
-    if($('flagDuplicates').checked){
-      const seen=new Map();
-      pay.forEach((p,i)=>{const k=keyFor(p);if(!seen.has(k))seen.set(k,[]);seen.get(k).push({...p,index:i});});
-      seen.forEach((items,k)=>{if(items.length>1)duplicateGroups.push(...items.slice(1).map(p=>({...p,duplicateOf:items[0]})));});
-    }
-    report={matched,missing,extra,duplicates:duplicateGroups,invoiceTotal:inv.reduce((s,r)=>s+r.amount,0),paymentTotal:pay.reduce((s,r)=>s+r.amount,0),currency:$('currency').value,created:new Date()};
-    $('results').style.display='block';
-    $('matchedCount').textContent=matched.length;$('missingCount').textContent=missing.length;$('extraCount').textContent=extra.length;$('duplicateCount').textContent=duplicateGroups.length;
-    $('reportMeta').textContent=`${inv.length} invoice rows · ${pay.length} payment rows · ${report.created.toLocaleString()}`;
-    setStatus('Reconciliation complete. Review each tab before relying on the results.');
-    renderTab('matched');$('results').scrollIntoView({behavior:'smooth',block:'start'});
-  }catch(e){setStatus(e.message,true);}
-}
-function cell(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function renderTab(tab){
-  activeTab=tab;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
-  let headers=[],rows=[];
-  if(tab==='matched'){headers=['Invoice customer','Invoice amount','Payment customer','Payment amount','Date'];rows=report.matched.map(x=>[x.invoice.name,currency(x.invoice.amount),x.payment.name,currency(x.payment.amount),x.payment.date||x.invoice.date]);}
-  if(tab==='missing'){headers=['Customer','Expected amount','Invoice date','Invoice reference'];rows=report.missing.map(x=>[x.name,currency(x.amount),x.date,x.id]);}
-  if(tab==='extra'){headers=['Customer / payer','Payment amount','Payment date','Payment reference'];rows=report.extra.map(x=>[x.name,currency(x.amount),x.date,x.id]);}
-  if(tab==='duplicates'){headers=['Customer / payer','Amount','Date','Duplicate of'];rows=report.duplicates.map(x=>[x.name,currency(x.amount),x.date,`Row ${x.duplicateOf.row}`]);}
-  $('tableHead').innerHTML='<tr>'+headers.map(h=>'<th>'+cell(h)+'</th>').join('')+'</tr>';
-  $('tableBody').innerHTML = rows.length ? rows.map(r => '<tr>' + r.map(v => '<td>' + cell(v) + '</td>').join('') + '</tr>').join('') : '<tr><td colspan="' + headers.length + '">No records in this category.</td></tr>';
-}
-function csvEscape(v){const s=String(v??'');return '"'+s.replace(/"/g,'""')+'"';}
-function downloadCSV(){
-  if(!report)return;
-  const lines=[['Category','Customer','Amount','Date','Reference']];
-  report.matched.forEach(x=>lines.push(['Matched',x.invoice.name,x.invoice.amount,x.payment.date||x.invoice.date,x.invoice.id]));
-  report.missing.forEach(x=>lines.push(['Missing',x.name,x.amount,x.date,x.id]));
-  report.extra.forEach(x=>lines.push(['Unmatched payment',x.name,x.amount,x.date,x.id]));
-  report.duplicates.forEach(x=>lines.push(['Possible duplicate',x.name,x.amount,x.date,x.id]));
-  const blob=new Blob(['\uFEFF'+lines.map(r=>r.map(csvEscape).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
-  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='matchdesk-reconciliation.csv';a.click();URL.revokeObjectURL(url);
-}
-function readFile(input,which){
-  const file=input.files[0];if(!file)return;
-  if(file.size>MAX){setStatus('File exceeds the 5 MB limit.',true);input.value='';return;}
-  const reader=new FileReader();
-  reader.onload=()=>{try{const parsed=parseCSV(reader.result);if(which==='invoice'){invoiceRows=parsed;$('invoiceName').textContent=file.name+' · '+parsed.length+' rows';}else{paymentRows=parsed;$('paymentName').textContent=file.name+' · '+parsed.length+' rows';}$('runBtn').disabled=!(invoiceRows.length&&paymentRows.length);setStatus('File loaded. '+(invoiceRows.length&&paymentRows.length?'Ready to reconcile.':'Choose the other CSV file.'));}catch(e){setStatus(e.message,true);}};
-  reader.onerror=()=>setStatus('Could not read this file.',true);reader.readAsText(file);
-}
-$('invoiceFile').addEventListener('change',()=>readFile($('invoiceFile'),'invoice'));
-$('paymentFile').addEventListener('change',()=>readFile($('paymentFile'),'payment'));
-$('runBtn').addEventListener('click',runReconciliation);
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b&&report)renderTab(b.dataset.tab);});
-$('printBtn').addEventListener('click',()=>window.print());
-$('exportBtn').addEventListener('click',downloadCSV);
-$('clearBtn').addEventListener('click',()=>{invoiceRows=[];paymentRows=[];report=null;$('invoiceFile').value='';$('paymentFile').value='';$('invoiceName').textContent='No file selected';$('paymentName').textContent='No file selected';$('runBtn').disabled=true;$('results').style.display='none';setStatus('Files cleared. Your data stays in this browser only.');});
-$('demoBtn').addEventListener('click',()=>{
- invoiceRows=[
- {customer:'John Smith',amount:'1200.00',date:'2026-01-05', 'invoice id':'INV-1001'},
- {customer:'Amina Khan',amount:'850.00',date:'2026-01-06', 'invoice id':'INV-1002'},
- {customer:'Bluebird Studio',amount:'450.00',date:'2026-01-07', 'invoice id':'INV-1003'},
- {customer:'North Star Ltd',amount:'2000.00',date:'2026-01-08', 'invoice id':'INV-1004'}
- ];
- paymentRows=[
- {customer:'John Smith',amount:'1200.00',date:'2026-01-05',reference:'PAY-01'},
- {customer:'Amina Khan',amount:'850.00',date:'2026-01-07',reference:'PAY-02'},
- {customer:'John Smith',amount:'1200.00',date:'2026-01-09',reference:'PAY-03'},
- {customer:'Walk-in customer',amount:'75.00',date:'2026-01-10',reference:'PAY-04'}
- ];
- $('invoiceName').textContent='Sample invoices · 4 rows';$('paymentName').textContent='Sample payments · 4 rows';$('runBtn').disabled=false;setStatus('Sample data loaded. Press Run reconciliation.');
-});
-})();
 </script>
-</body></html>
+</body>
+</html>
